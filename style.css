@@ -345,6 +345,9 @@ p {
     border-radius: 5px;
     font-weight: bold;
     transition: 0.3s;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
 }
 
 .instagram {
@@ -355,6 +358,7 @@ p {
 .phone {
     border: 1px solid #f28c28;
     color: #f28c28;
+    background: transparent;
 }
 
 .contact-action:hover {
@@ -423,6 +427,72 @@ p {
 .image-modal-close:hover {
     background: #f28c28;
     color: #171717;
+}
+
+/* ОКНО С НОМЕРОМ ТЕЛЕФОНА */
+.phone-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.phone-modal.active {
+    display: flex;
+}
+
+.phone-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #202020;
+    border: 1px solid #f28c28;
+    border-radius: 12px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(242, 140, 40, 0.2);
+}
+
+.phone-modal-content h2 {
+    font-size: 25px;
+    margin: 15px 0 20px;
+}
+
+.phone-number {
+    display: block;
+    color: #f28c28;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.copy-phone {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-right: 0;
+}
+
+.phone-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #f28c28;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.copy-message {
+    min-height: 24px;
+    margin-top: 12px;
+    color: #f28c28;
+    font-size: 14px;
 }
 
 /* ПЛАНШЕТЫ */
@@ -549,5 +619,13 @@ p {
     .image-modal-close {
         top: 12px;
         right: 12px;
+    }
+
+    .phone-number {
+        font-size: 24px;
+    }
+
+    .phone-modal-content {
+        padding: 35px 18px;
     }
 }
