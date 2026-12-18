@@ -28,19 +28,11 @@ function closeImageModal() {
     document.body.style.overflow = "";
 }
 
-// Закрытие по крестику
 closeModal.addEventListener("click", closeImageModal);
 
-// Закрытие по нажатию на тёмный фон
+// Закрытие по тёмному фону
 imageModal.addEventListener("click", event => {
     if (event.target === imageModal) {
-        closeImageModal();
-    }
-});
-
-// Закрытие клавишей Escape
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
         closeImageModal();
     }
 });
@@ -72,3 +64,60 @@ if (menuToggle && nav) {
         });
     });
 }
+
+// ОКНО С НОМЕРОМ ТЕЛЕФОНА
+const showPhone = document.getElementById("showPhone");
+const phoneModal = document.getElementById("phoneModal");
+const closePhone = document.getElementById("closePhone");
+const copyPhone = document.getElementById("copyPhone");
+const copyMessage = document.getElementById("copyMessage");
+
+function openPhoneModal() {
+    phoneModal.classList.add("active");
+    phoneModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+
+function closePhoneModal() {
+    phoneModal.classList.remove("active");
+    phoneModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    copyMessage.textContent = "";
+}
+
+if (showPhone && phoneModal && closePhone) {
+    showPhone.addEventListener("click", openPhoneModal);
+
+    closePhone.addEventListener("click", closePhoneModal);
+
+    phoneModal.addEventListener("click", event => {
+        if (event.target === phoneModal) {
+            closePhoneModal();
+        }
+    });
+}
+
+// Копирование номера телефона
+if (copyPhone) {
+    copyPhone.addEventListener("click", async () => {
+        const phoneNumber = "+7 (928) 003-07-21";
+
+        try {
+            await navigator.clipboard.writeText(phoneNumber);
+            copyMessage.textContent = "Номер скопирован!";
+        } catch (error) {
+            copyMessage.textContent = "Номер: " + phoneNumber;
+        }
+    });
+}
+
+// Закрытие окон клавишей Escape
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeImageModal();
+
+        if (phoneModal && phoneModal.classList.contains("active")) {
+            closePhoneModal();
+        }
+    }
+});
